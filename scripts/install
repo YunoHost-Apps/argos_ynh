@@ -11,7 +11,7 @@ ynh_app_setting_set --key=token --value=$token
 
 secret=$(ynh_string_random --length=45 | base64)
 ynh_app_setting_set --key=secret --value=$secret
-admin_mail=$(ynh_user_get_info --username=$admin --key="mail")
+admin_mail=$(ynh_user_get_info --username=$user --key="mail")
 ynh_app_setting_set --key=admin_mail --value=$admin_mail
 
 #=================================================
