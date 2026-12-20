@@ -1,6 +1,5 @@
 #!/bin/bash
 
-source _common.sh
 source /usr/share/yunohost/helpers
 
 #=================================================
@@ -23,8 +22,11 @@ ynh_config_change_url_nginx
 #=================================================
 
 ynh_config_add --template="argos-config.yaml" --destination="$install_dir/config.yaml"
+ynh_config_add --template="argos-config.yaml" --destination="$install_dir/domains.d/root-example.yaml"
+
 chmod 600 "$install_dir/config.yaml"
-chown "$app:$app" "$install_dir/config.yaml"
+chmod 600 "$install_dir/domains.d/root-example.yaml"
+chown "$app:$app" "$install_dir/domains.d/root-example.yaml"
 
 #=================================================
 # START SYSTEMD SERVICE

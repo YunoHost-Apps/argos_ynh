@@ -1,0 +1,6 @@
+  # Create an app on your Gotify server and put its token here
+  # See https://gotify.net/ for details about Gotify
+  #   - url: https://example.org
+  #     tokens:
+  #       - foo
+  #       - bar

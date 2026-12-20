@@ -7,7 +7,7 @@ name = "Argos"
 description.en = "Monitoring and status board for your websites"
 description.fr = "Suivi et tableau d'état de vos sites Web"
 
-version = "0.7.3~ynh1"
+version = "0.10.3~ynh1"
 
 maintainers = ["eric_G"]
 
@@ -38,11 +38,21 @@ ram.runtime = "50M"
     type = "path"
     default = "/argos"
 
+    [install.user]
+    type = "user"
+    ask = "User to receive e-mail notifications"
+
     [install.init_main_permission]
     type = "group"
     default = "visitors"
 
 [resources]
+    [resources.sources.main]
+    url = "https://framagit.org/framasoft/framaspace/argos/-/archive/0.10.3/argos-0.10.3.tar.bz2"
+    sha256 = "b9dfa86c4cd846ebbbdd839678b5a185995017fee94557baf6b7af59afb35fe9"
+    prefetch = false
+    autoupdate.strategy = "latest_gitlab_release"
+    autoupdate.asset = "tarball"
 
     [resources.system_user]
     allow_email = true
