@@ -118,8 +118,8 @@ general:
     addresses:
       - __ADMIN_MAIL__
 
-  gotify: !inc argos-config.d/gotify.yml
-  apprise: !inc argos-config.d/apprise.yml
+  gotify: !include argos-config.d/gotify.yml
+  apprise: !include argos-config.d/apprise.yml
 
 service:
   secrets:
