@@ -38,6 +38,10 @@ ram.runtime = "50M"
     type = "path"
     default = "/argos"
 
+    [install.admin_mail]
+    type = "email"
+    default = "root@localhost"
+
     [install.init_main_permission]
     type = "group"
     default = "visitors"

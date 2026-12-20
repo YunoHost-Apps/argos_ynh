@@ -19,6 +19,7 @@ ynh_script_progression "Installing Python dependencies..."
 
 pushd $install_dir
     python3 -m venv $install_dir/venv
+    $install_dir/venv/bin/python3 -m pip install -U pip setuptools wheel
     ynh_hide_warnings $install_dir/venv/bin/pip install "argos-monitoring[gunicorn,ldap]==$(ynh_app_upstream_version)"
 popd
 
@@ -28,11 +29,16 @@ popd
 ynh_script_progression "Adding $app's configuration files..."
 
 ynh_config_add --template="argos-config.yaml" --destination="$install_dir/config.yaml"
+ynh_config_add --template="argos-config.yaml" --destination="$install_dir/argos-config.d/apprise.yaml"
+ynh_config_add --template="argos-config.yaml" --destination="$install_dir/argos-config.d/gotify.yaml"
+ynh_config_add --template="argos-config.yaml" --destination="$install_dir/domains.d/root-example.yaml"
 ynh_config_add --template="argos-server" --destination="$install_dir/argos-server"
 ynh_config_add --template="argos-agent" --destination="$install_dir/argos-agent"
 
 chmod 700 $install_dir
 chmod 600 $install_dir/config.yaml
+chmod 600 $install_dir/argos-config.d/*
+chmod 600 $install_dir/domains.d/*
 chown -R $app:$app "$install_dir"
 
 #=================================================
