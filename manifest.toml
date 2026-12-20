@@ -38,9 +38,9 @@ ram.runtime = "50M"
     type = "path"
     default = "/argos"
 
-    [install.admin_mail]
-    type = "email"
-    default = "root@localhost"
+    [install.user]
+    type = "user"
+    ask = "User to receive e-mail notifications"
 
     [install.init_main_permission]
     type = "group"
