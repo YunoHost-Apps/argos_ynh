@@ -31,8 +31,10 @@ popd
 ynh_script_progression "Adding $app's configuration files..."
 
 ynh_config_add --template="argos-config.yaml" --destination="$install_dir/config.yaml"
+mkdir "$install_dir/argos-config.d"
 ynh_config_add --template="argos-config.yaml" --destination="$install_dir/argos-config.d/apprise.yaml"
 ynh_config_add --template="argos-config.yaml" --destination="$install_dir/argos-config.d/gotify.yaml"
+mkdir "$install_dir/domains.d"
 ynh_config_add --template="argos-config.yaml" --destination="$install_dir/domains.d/root-example.yaml"
 ynh_config_add --template="argos-server" --destination="$install_dir/argos-server"
 ynh_config_add --template="argos-agent" --destination="$install_dir/argos-agent"

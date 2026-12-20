@@ -22,6 +22,14 @@ ynh_config_add --template="argos-config.yaml" --destination="$install_dir/config
 chmod 600 "$install_dir/config.yaml"
 chown "$app:$app" "$install_dir/config.yaml"
 
+mkdir "$install_dir/argos-config.d"
+chown "$app:$app" "$install_dir/argos-config.d"
+chmod 700 "$install_dir/argos-config.d"
+mkdir "$install_dir/domains.d"
+chown "$app:$app" "$install_dir//omains.d"
+chmod 700 "$install_dir/domains.d"
+
+
 pushd $install_dir
     $install_dir/venv/bin/python3 -m pip install -U pip setuptools wheel
     ynh_hide_warnings $install_dir/venv/bin/pip install -U "argos-monitoring[gunicorn,ldap]==$(ynh_app_upstream_version)"
